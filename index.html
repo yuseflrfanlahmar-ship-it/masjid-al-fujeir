@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123f35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="حلقات الفجير" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./app-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./app-icon.svg" />
+  <title>حلقات مسجد الفجير - سيئون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-page="home" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 4 12 12v9h24v-9L24 4Z"/><path d="M9 24h30v4H9zM12 31h24v10H12z"/><path d="M18 31v10M24 31v10M30 31v10"/></svg>
+        </span>
+        <span class="brand-copy">
+          <strong>حلقات مسجد الفجير</strong>
+          <small>سيئون - حي القرن</small>
+        </span>
+      </button>
+      <div class="top-actions">
+        <button class="install-btn" id="installApp" hidden>تثبيت التطبيق</button>
+        <button class="icon-btn" id="calendarBtn" aria-label="التقويم">
+          <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+        </button>
+        <button class="login-btn" id="loginBtn">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>تسجيل الدخول</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+            <p class="eyebrow">صلِّ واتقِ الله، وابدأ يومك بذكره</p>
+            <h1><span>حيّ على خيرٍ</span></h1>
+            <p class="next-prayer">الصلاة القادمة</p>
+            <div class="hero-prayer">
+              <strong id="nextPrayerName">العصر</strong>
+              <span id="nextPrayerTime">15:48</span>
+              <div class="countdown" id="countdown">بعد 02:14:35</div>
+            </div>
+          </div>
+          <div class="hero-date">
+            <div class="hijri-date" id="hijriDate">٢٧ رمضان ١٤٤٨ هـ</div>
+            <div class="gregorian-date" id="gregorianDate">الخميس، 17 ديسمبر 2026</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="prayer-strip" id="prayerStrip"></section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">خدمات المسجد</p>
+            <h2>اكتشف خدماتنا</h2>
+          </div>
+        </div>
+        <div class="feature-grid" id="featureGrid"></div>
+      </section>
+
+      <section class="section content-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">من مكتبة المسجد</p>
+            <h2>أحدث المحاضرات والنشاطات</h2>
+          </div>
+          <button class="text-btn" data-page="audio">عرض الكل <span>←</span></button>
+        </div>
+        <div class="content-grid" id="contentGrid"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-item active" data-page="home">
+        <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-item" data-page="audio">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        <span>الصوتيات</span>
+      </button>
+      <button class="nav-item" data-page="download">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+        <span>التحميلات</span>
+      </button>
+      <button class="nav-item" data-page="calendar">
+        <svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg>
+        <span>التقويم</span>
+      </button>
+      <button class="nav-item" id="navProfile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <span>حسابي</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="closeLogin" aria-label="إغلاق">×</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </div>
+      <h3 id="loginTitle">مرحباً بك</h3>
+      <p>سجّل دخولك للوصول إلى حسابك ولوحة التحكم إن كان لديك صلاحية.</p>
+      <button class="google-btn" id="googleLogin">
+        <span class="google-g">G</span>
+        المتابعة باستخدام Google
+      </button>
+      <small class="demo-note">نسخة تجريبية - تسجيل الدخول محفوظ على هذا الجهاز</small>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "حلقات مسجد الفجير - سيئون - حي القرن",
+  "short_name": "حلقات الفجير",
+  "description": "المحاضرات ومواقيت الصلاة وأنشطة مسجد الفجير في سيئون",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#123f35",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
